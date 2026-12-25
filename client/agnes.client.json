@@ -1,0 +1,10 @@
+{
+  "client": {
+    "id": "config-manager",
+    "entry": "./client.mjs",
+    "lifetime": "profile",
+    "slots": ["status.line"],
+    "presentationRoles": ["config-manager"],
+    "requiresBackendRows": ["ext:agh-config-manager/main"]
+  }
+}

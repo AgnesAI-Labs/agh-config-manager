@@ -1,8 +1,10 @@
 {
   "managedBy": "agh-plugin-factory",
-  "phase": "initializing",
   "packageName": "agh-config-manager",
+  "version": "0.18.0",
   "canonicalId": "npm:dsh-config-manager@0.18.0",
+  "originRepo": "xiajiajun516/dsh-config-manager",
   "sourceDigest": "sha256:669e988bd5a60a8fd8bea1bce4cdacfdde68ff29026a9437a74119244fa98ee4",
-  "candidateDigest": "sha256:66846cbc8b70daacdfb7ec8e76a6f9ed3d9bb607a8fe4bc046b689a883f957ff"
+  "candidateDigest": "sha256:66846cbc8b70daacdfb7ec8e76a6f9ed3d9bb607a8fe4bc046b689a883f957ff",
+  "updatedAt": "2026-12-25T16:34:10.312Z"
 }

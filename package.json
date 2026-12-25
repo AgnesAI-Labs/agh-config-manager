@@ -1,0 +1,72 @@
+{
+  "name": "agh-config-manager",
+  "version": "0.18.0",
+  "description": "Backup, restore, import, migrate and sync your AGH configuration. AGH 配置一键备份、恢复、导入、迁移与同步插件。",
+  "license": "MIT",
+  "type": "module",
+  "exports": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "SKILL.md",
+    "README.md",
+    "LICENSE",
+    "client"
+  ],
+  "keywords": [
+    "agnes-plugin",
+    "backup",
+    "restore",
+    "export",
+    "import",
+    "migrate",
+    "sync",
+    "configuration"
+  ],
+  "engines": {
+    "agh": ">=0.1.0 <0.2.0",
+    "node": ">=22"
+  },
+  "agnes": {
+    "plugins": [
+      {
+        "export": "main",
+        "apiRange": "^5.0.0",
+        "inject": [
+          "tools",
+          "skills",
+          "projections",
+          "slots"
+        ],
+        "metadata": {
+          "displayName": "配置管家",
+          "summary": "一键备份、恢复、导入与同步 AGH 配置，默认绝不含密钥值。",
+          "description": "把上游配置管理器的九个 Agent 工具移植为 AGH 原生插件：全量备份、快照列表、按计划恢复、导入计划与执行、本地目录同步（推送 / 拉取预览 / 三方合并预览 / 落地）。所有分区读写都限定在 AGH 配置目录内，导出的归档默认剔除形如 API Key、Token 的密钥值并在结果里报告命中位置；恢复、合并与导入执行都需要先拿到预览返回的 planId，计划指纹不一致时拒绝执行且零写入。",
+          "locales": {
+            "en": {
+              "displayName": "Config manager",
+              "summary": "Back up, restore, import and sync AGH configuration, never leaking secret values.",
+              "description": "Ports the upstream config manager's nine agent tools as a native AGH plugin: full backup, snapshot listing, plan-gated restore, import plan and apply, and local-directory sync (push, pull preview, three-way merge preview, apply). Reads and writes stay inside the AGH config directory, exported archives drop secret-looking values and report where they were dropped, and restore, merge and import apply all require the planId from a preview so a changed fingerprint refuses the write."
+            }
+          }
+        }
+      }
+    ],
+    "provides": [
+      "tool",
+      "skills",
+      "ui"
+    ],
+    "metadata": {
+      "displayName": "配置管家",
+      "summary": "一键备份、恢复、导入与同步 AGH 配置，默认绝不含密钥值。",
+      "description": "九个工具覆盖备份、快照、恢复、导入与本地目录同步；密钥值默认剔除，写操作都经过 planId 计划门。",
+      "locales": {
+        "en": {
+          "displayName": "Config manager",
+          "summary": "Back up, restore, import and sync AGH configuration without leaking secrets.",
+          "description": "Nine tools for backup, snapshots, restore, import and local-directory sync; secrets are stripped and every write is gated by a preview planId."
+        }
+      }
+    }
+  }
+}
